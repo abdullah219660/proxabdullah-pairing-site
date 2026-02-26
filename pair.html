@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROxABDULLAH-MD PAIRING</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: linear-gradient(135deg, #FF4500, #228B22, #00CED1);
+      --secondary: linear-gradient(135deg, #FF1493, #8A2BE2);
+      --bg: #0a0a12; /* original background */
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-dark: rgba(0, 0, 0, 0.4);
+      --text: #ffffff;
+      --muted: #a0a0c0;
+      --highlight: #00FFFF;
+      --highlight-glow: 0 0 20px rgba(0, 255, 255, 0.7);
+      --radius: 20px;
+      --blur: 15px;
+      --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      padding: 100px 20px 150px;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 69, 0, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(34, 139, 34, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(0, 206, 209, 0.1) 0%, transparent 50%);
+      animation: bgPulse 15s ease-in-out infinite;
+    }
+
+    @keyframes bgPulse { 0%,100%{opacity:0.5;} 50%{opacity:0.8;} }
+
+    /* Particle Background */
+    #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
+
+    /* Main container */
+    .main-content {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Pairing box */
+    .box {
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .box h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      background: var(--primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+      letter-spacing: 1px;
+    }
+
+    .box h5 {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: normal;
+      font-size: 1.1rem;
+    }
+
+    .input-container { display: flex; gap: 0.8rem; margin-bottom: 1.8rem; }
+
+    .input-container input {
+      flex: 1;
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--glass-dark);
+      color: var(--text);
+      font-family: inherit;
+      transition: var(--transition);
+      font-size: 1.1rem;
+    }
+
+    .input-container input:focus { outline: none; border-color: var(--highlight); box-shadow: 0 0 0 3px rgba(0,255,255,0.3); }
+
+    .input-container button {
+      padding: 1.2rem 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .input-container button:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.4), var(--highlight-glow); }
+
+    #pair-result {
+      margin-top: 1.8rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      background: var(--glass-dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .box p {
+  margin-bottom: 1.5rem; /* adds space below the text before input field */
+  color: var(--text);
+}
+
+    #copy-code {
+      background: var(--glass);
+      border: 2px solid var(--highlight);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      margin-top: 1.5rem;
+      display: none;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    }
+
+    #copy-code:hover { background: rgba(0, 255, 255, 0.1); box-shadow: 0 0 25px rgba(0, 255, 255, 0.5); transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg"></div>
+  
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Main Content Container -->
+  <div class="main-content">
+    <!-- Pairing Box -->
+    <div class="box">
+      <h2>ULTRA PAIRING SYSTEM</h2>
+      <h5>PROxABDULLAH-MD BOT PREMIUM</h5>
+      <p>Enter your number without country code for instant pairing</p>
+      
+      <div class="input-container">
+        <input type="number" id="number" placeholder="Enter your number" required>
+        <button id="submit">REQUEST CODE</button>
+      </div>
+      
+      <div id="pair-result">
+        <p id="waiting-message" style="display: none;">Processing your request...</p>
+      </div>
+      
+      <button id="copy-code" onclick="copyCode()">COPY YOUR CODE</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    // Particles with old style (colored dots)
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: ["#FF4500","#228B22","#00CED1","#FFFF00"] },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: "#00FFFF", opacity: 0.2, width: 1 },
+        move: { enable: true, speed: 2, random: true, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true }
+      },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>
